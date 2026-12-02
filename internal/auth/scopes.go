@@ -11,14 +11,16 @@ import (
 // AllScopes lists every JWT scope the SDK defines. It is hand-maintained
 // against gr4vy-go's constants: referencing the typed constants means a removed
 // scope breaks the build (a useful signal). New scopes must be added here by
-// hand — the gr4vy-go bump in a regen PR is the prompt to do so.
+// hand; TestAllScopesCoversSDK fails when the pinned gr4vy-go adds one.
 var AllScopes = []gr4vygo.JWTScope{
 	gr4vygo.ReadAll, gr4vygo.WriteAll, gr4vygo.Embed,
 	gr4vygo.AntiFraudServiceDefinitionsRead, gr4vygo.AntiFraudServiceDefinitionsWrite,
 	gr4vygo.AntiFraudServicesRead, gr4vygo.AntiFraudServicesWrite,
+	gr4vygo.ApiKeyPairsRead, gr4vygo.ApiKeyPairsWrite,
 	gr4vygo.ApiLogsRead, gr4vygo.ApiLogsWrite,
 	gr4vygo.ApplePayCertificatesRead, gr4vygo.ApplePayCertificatesWrite,
 	gr4vygo.AuditLogsRead, gr4vygo.AuditLogsWrite,
+	gr4vygo.BinCheckerRead, gr4vygo.BinCheckerWrite,
 	gr4vygo.BuyersRead, gr4vygo.BuyersWrite,
 	gr4vygo.BuyersBillingDetailsRead, gr4vygo.BuyersBillingDetailsWrite,
 	gr4vygo.CardSchemeDefinitionsRead, gr4vygo.CardSchemeDefinitionsWrite,
@@ -40,6 +42,7 @@ var AllScopes = []gr4vygo.JWTScope{
 	gr4vygo.PayoutsRead, gr4vygo.PayoutsWrite,
 	gr4vygo.ReportsRead, gr4vygo.ReportsWrite,
 	gr4vygo.RolesRead, gr4vygo.RolesWrite,
+	gr4vygo.ThreeDSScenariosRead, gr4vygo.ThreeDSScenariosWrite,
 	gr4vygo.TransactionsRead, gr4vygo.TransactionsWrite,
 	gr4vygo.UsersMeRead, gr4vygo.UsersMeWrite,
 	gr4vygo.VaultForwardRead, gr4vygo.VaultForwardWrite,
