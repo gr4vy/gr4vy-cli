@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.64.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.63.0...v1.64.0) (2026-12-02)
+
+
+### Features
+
+* add missing JWT scopes to AllScopes ([#232](https://github.com/gr4vy/gr4vy-cli/issues/232)) ([64db5f8](https://github.com/gr4vy/gr4vy-cli/commit/64db5f8e4597f8f70b7ff34ce8e3bdafc0286f64))
+* add payment-methods.detokenization.read JWT scope ([#231](https://github.com/gr4vy/gr4vy-cli/issues/231)) ([f97c066](https://github.com/gr4vy/gr4vy-cli/commit/f97c06678c378cc57048b408319baaa2a096721f))
+
 ## [1.63.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.62.1...v1.63.0) (2026-12-01)
 
 
