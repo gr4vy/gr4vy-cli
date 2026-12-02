@@ -9,11 +9,11 @@ import (
 )
 
 func TestParseScopesAliasesAndValidation(t *testing.T) {
-	got, err := ParseScopes([]string{"all.read", "buyers.write", "*.read"})
+	got, err := ParseScopes([]string{"all.read", "buyers.write", "*.read", "payment-methods.detokenization.read"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []gr4vygo.JWTScope{gr4vygo.ReadAll, gr4vygo.BuyersWrite, gr4vygo.ReadAll}
+	want := []gr4vygo.JWTScope{gr4vygo.ReadAll, gr4vygo.BuyersWrite, gr4vygo.ReadAll, "payment-methods.detokenization.read"}
 	if len(got) != len(want) {
 		t.Fatalf("got %v", got)
 	}

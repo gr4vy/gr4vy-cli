@@ -35,6 +35,7 @@ var AllScopes = []gr4vygo.JWTScope{
 	gr4vygo.PaymentLinksRead, gr4vygo.PaymentLinksWrite,
 	gr4vygo.PaymentMethodDefinitionsRead, gr4vygo.PaymentMethodDefinitionsWrite,
 	gr4vygo.PaymentMethodsRead, gr4vygo.PaymentMethodsWrite,
+	gr4vygo.JWTScope("payment-methods.detokenization.read"),
 	gr4vygo.PaymentOptionsRead, gr4vygo.PaymentOptionsWrite,
 	gr4vygo.PaymentServiceDefinitionsRead, gr4vygo.PaymentServiceDefinitionsWrite,
 	gr4vygo.PaymentServicesRead, gr4vygo.PaymentServicesWrite,
