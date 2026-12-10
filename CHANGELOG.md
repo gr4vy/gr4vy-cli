@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.66.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.65.0...v1.66.0) (2026-12-10)
+
+
+### Features
+
+* regenerate command surface from gr4vy-go v1.14.32 ([#237](https://github.com/gr4vy/gr4vy-cli/issues/237)) ([886e39b](https://github.com/gr4vy/gr4vy-cli/commit/886e39b106c17aa91c8e0c21a88b68d74bbd5880))
+
 ## [1.65.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.64.0...v1.65.0) (2026-12-03)
 
 
