@@ -29,6 +29,7 @@ Manage merchant-accounts
 * [gr4vy merchant-accounts create](gr4vy_merchant-accounts_create.md)	 - Create a merchant account
 * [gr4vy merchant-accounts get](gr4vy_merchant-accounts_get.md)	 - Get a merchant account
 * [gr4vy merchant-accounts list](gr4vy_merchant-accounts_list.md)	 - List all merchant accounts
+* [gr4vy merchant-accounts network-token-enrollments](gr4vy_merchant-accounts_network-token-enrollments.md)	 - Manage merchant-accounts network-token-enrollments
 * [gr4vy merchant-accounts three-ds-configuration](gr4vy_merchant-accounts_three-ds-configuration.md)	 - Manage merchant-accounts three-ds-configuration
 * [gr4vy merchant-accounts update](gr4vy_merchant-accounts_update.md)	 - Update a merchant account
 

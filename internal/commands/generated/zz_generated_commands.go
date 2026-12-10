@@ -982,6 +982,21 @@ func init() {
 		},
 	})
 	commands.Register(&commands.Operation{
+		Group:      "merchant-accounts.network-token-enrollments",
+		Name:       "get",
+		Short:      "Get network token enrollment",
+		Long:       "Get network token enrollment\n\nGet a network token enrollment of a merchant account.",
+		PathParams: []string{"merchant-account-id", "network-token-enrollment-id"},
+		Run: func(ctx context.Context, c *gr4vygo.Gr4vy, in commands.Inputs) (any, error) {
+
+			resp, err := c.MerchantAccounts.NetworkTokenEnrollments.Get(ctx, in.Args[0], in.Args[1])
+			if err != nil {
+				return nil, err
+			}
+			return resp, nil
+		},
+	})
+	commands.Register(&commands.Operation{
 		Group:      "merchant-accounts.three-ds-configuration",
 		Name:       "create",
 		Short:      "Create 3DS configuration for merchant",
