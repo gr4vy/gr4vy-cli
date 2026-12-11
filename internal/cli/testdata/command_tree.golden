@@ -59,6 +59,7 @@ gr4vy merchant-accounts create  --data
 gr4vy merchant-accounts get
 gr4vy merchant-accounts list  --cursor --limit --search
 gr4vy merchant-accounts network-token-enrollments get
+gr4vy merchant-accounts network-token-enrollments list  --cursor --limit
 gr4vy merchant-accounts three-ds-configuration create  --data
 gr4vy merchant-accounts three-ds-configuration delete
 gr4vy merchant-accounts three-ds-configuration list  --currency
