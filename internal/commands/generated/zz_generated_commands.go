@@ -997,6 +997,29 @@ func init() {
 		},
 	})
 	commands.Register(&commands.Operation{
+		Group:      "merchant-accounts.network-token-enrollments",
+		Name:       "list",
+		Short:      "List network token enrollments",
+		Long:       "List network token enrollments\n\nList the network token enrollments of a merchant account, newest first.",
+		PathParams: []string{"merchant-account-id"},
+		IsList:     true,
+		Optionals: []commands.Flag{
+			{Name: "cursor", Usage: "pagination cursor", Kind: commands.KindString},
+			{Name: "limit", Usage: "maximum number of items to return", Kind: commands.KindInt64},
+		},
+		Run: func(ctx context.Context, c *gr4vygo.Gr4vy, in commands.Inputs) (any, error) {
+			req := operations.ListNetworkTokenEnrollmentsRequest{}
+			req.MerchantAccountID = in.Args[0]
+			req.Cursor = commands.OptString(in.Flags, "cursor")
+			req.Limit = commands.OptInt64(in.Flags, "limit")
+			resp, err := c.MerchantAccounts.NetworkTokenEnrollments.List(ctx, req)
+			if err != nil {
+				return nil, err
+			}
+			return resp.Result, nil
+		},
+	})
+	commands.Register(&commands.Operation{
 		Group:      "merchant-accounts.three-ds-configuration",
 		Name:       "create",
 		Short:      "Create 3DS configuration for merchant",
