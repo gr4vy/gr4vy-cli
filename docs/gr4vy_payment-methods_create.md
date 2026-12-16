@@ -15,7 +15,7 @@ gr4vy payment-methods create [flags]
 ### Options
 
 ```
-      --data string         request body as JSON: inline, @file, or - for stdin (Body)
+      --data string         request body as JSON: inline, @file, or - for stdin (CreatePaymentMethodBody)
   -h, --help[=true|false]   help for create
 ```
 

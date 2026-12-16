@@ -15,7 +15,8 @@ gr4vy transactions cancel <transaction-id> [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for cancel
+  -h, --help[=true|false]        help for cancel
+      --idempotency-key string   unique key to make the request idempotent
 ```
 
 ### Options inherited from parent commands
