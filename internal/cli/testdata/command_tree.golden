@@ -58,6 +58,7 @@ gr4vy logout
 gr4vy merchant-accounts create  --data
 gr4vy merchant-accounts get
 gr4vy merchant-accounts list  --cursor --limit --search
+gr4vy merchant-accounts network-token-enrollments create  --data
 gr4vy merchant-accounts network-token-enrollments get
 gr4vy merchant-accounts network-token-enrollments list  --cursor --limit
 gr4vy merchant-accounts three-ds-configuration create  --data
@@ -114,7 +115,7 @@ gr4vy three-ds-scenarios list  --cursor --limit
 gr4vy three-ds-scenarios update  --data
 gr4vy token  --expires-in --list-scopes --scope
 gr4vy transactions actions list
-gr4vy transactions cancel
+gr4vy transactions cancel  --idempotency-key
 gr4vy transactions capture  --data --idempotency-key --prefer
 gr4vy transactions captures get
 gr4vy transactions captures list

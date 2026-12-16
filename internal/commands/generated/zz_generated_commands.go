@@ -983,6 +983,28 @@ func init() {
 	})
 	commands.Register(&commands.Operation{
 		Group:      "merchant-accounts.network-token-enrollments",
+		Name:       "create",
+		Short:      "Create network token enrollment",
+		Long:       "Create network token enrollment\n\nEnroll a merchant account with a card scheme for network tokens. A rejection or timeout from the provider is not an HTTP error: the enrollment is returned with a `failed` status and an `error_code`.",
+		PathParams: []string{"merchant-account-id"},
+		HasBody:    true,
+		BodyType:   "CreateNetworkTokenEnrollmentBody",
+		Run: func(ctx context.Context, c *gr4vygo.Gr4vy, in commands.Inputs) (any, error) {
+			var body operations.CreateNetworkTokenEnrollmentBody
+			if len(in.Body) > 0 {
+				if err := json.Unmarshal(in.Body, &body); err != nil {
+					return nil, err
+				}
+			}
+			resp, err := c.MerchantAccounts.NetworkTokenEnrollments.Create(ctx, in.Args[0], body)
+			if err != nil {
+				return nil, err
+			}
+			return resp, nil
+		},
+	})
+	commands.Register(&commands.Operation{
+		Group:      "merchant-accounts.network-token-enrollments",
 		Name:       "get",
 		Short:      "Get network token enrollment",
 		Long:       "Get network token enrollment\n\nGet a network token enrollment of a merchant account.",
@@ -1178,9 +1200,9 @@ func init() {
 		Short:    "Create payment method",
 		Long:     "Create payment method\n\nStore a new payment method.",
 		HasBody:  true,
-		BodyType: "Body",
+		BodyType: "CreatePaymentMethodBody",
 		Run: func(ctx context.Context, c *gr4vygo.Gr4vy, in commands.Inputs) (any, error) {
-			var body operations.Body
+			var body operations.CreatePaymentMethodBody
 			if len(in.Body) > 0 {
 				if err := json.Unmarshal(in.Body, &body); err != nil {
 					return nil, err
@@ -2002,9 +2024,12 @@ func init() {
 		Short:      "Cancel transaction",
 		Long:       "Cancel transaction\n\nCancels a pending transaction. If the transaction was successfully authorized, or was already captured, the cancel will not be processed.",
 		PathParams: []string{"transaction-id"},
+		Optionals: []commands.Flag{
+			{Name: "idempotency-key", Usage: "unique key to make the request idempotent", Kind: commands.KindString},
+		},
 		Run: func(ctx context.Context, c *gr4vygo.Gr4vy, in commands.Inputs) (any, error) {
 
-			resp, err := c.Transactions.Cancel(ctx, in.Args[0], commands.OptString(in.Flags, "merchant-account-id"))
+			resp, err := c.Transactions.Cancel(ctx, in.Args[0], commands.OptString(in.Flags, "merchant-account-id"), commands.OptString(in.Flags, "idempotency-key"))
 			if err != nil {
 				return nil, err
 			}
