@@ -180,6 +180,8 @@ to its latest release, regenerates, and opens a PR as the `gr4vy-sdk-generate` A
 release-please's release PR when every change since the last release came from a bot, and
 publishes the binaries, Homebrew formula and Scoop manifest. Anything a person changed waits
 for a person. The rules are in [gr4vy/sdk-release](https://github.com/gr4vy/sdk-release).
+Each release's notes list the commands and flags it adds or removes and the API changes it
+picks up from `gr4vy-go` ([scripts/release-notes.sh](scripts/release-notes.sh)).
 There's no dependency on the OpenAPI spec: a typed CLI can only expose what the SDK ships.
 
 ## Development

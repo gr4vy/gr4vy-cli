@@ -170,6 +170,22 @@ jobs:
           VERSION: ${{ needs.gate.outputs.version }}
         run: echo "draft=$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" >> "$GITHUB_OUTPUT"
 
+      # release-please's notes are only commit titles, and nearly every one is
+      # the nightly regeneration. A re-run finds the notes already written.
+      - name: Write the release notes
+        if: steps.release.outputs.draft == 'true'
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          VERSION: ${{ needs.gate.outputs.version }}
+        run: |
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/release-please.md"
+          if grep -qF '<!-- gr4vy-cli:release-notes v1 -->' "$RUNNER_TEMP/release-please.md"; then
+            echo "v$VERSION already has its notes."
+            exit 0
+          fi
+          scripts/release-notes.sh "v$VERSION" "$RUNNER_TEMP/release-please.md" > "$RUNNER_TEMP/notes.md"
+          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
+
       - if: steps.release.outputs.draft == 'true'
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
