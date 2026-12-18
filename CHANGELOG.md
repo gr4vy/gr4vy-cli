@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.72.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.71.0...v1.72.0) (2026-12-18)
+
+
+### Features
+
+* release notes list the command and API changes ([#249](https://github.com/gr4vy/gr4vy-cli/issues/249)) ([2597ffc](https://github.com/gr4vy/gr4vy-cli/commit/2597ffc8dba6a70a1fd350861f496d5f19b55e07))
+
 ## [1.71.0](https://github.com/gr4vy/gr4vy-cli/compare/v1.70.0...v1.71.0) (2026-12-18)
 
 
